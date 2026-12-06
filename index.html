@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de presentes · Lethicia 31</title>
+<meta name="description" content="Lista de presentes do aniversário de 31 da Lethicia">
+<meta name="theme-color" content="#f1ebe1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bagel+Fat+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #f1ebe1; --cartao: #fbf8f3; --vermelho: #c8102e; --vinho: #a3101f;
+    --rosa: #e8737f; --rosa-claro: #f2c2c6; --texto: #3d0d12; --suave: #8a5a5e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Montserrat, system-ui, sans-serif; color: var(--texto); background: var(--fundo);
+    background-image: radial-gradient(rgba(110,85,60,.10) 1.2px, transparent 1.4px);
+    background-size: 22px 26px; min-height: 100vh; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 18px 48px; }
+
+  header { text-align: center; position: relative; padding: 18px 0 8px; }
+  .disco { width: 74px; height: 74px; margin: 0 auto 6px; display: block; }
+  .fio { width: 2px; height: 26px; background: #9a9aa6; margin: -18px auto 0; }
+  h1 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(30px, 9vw, 40px); line-height: 1.05; letter-spacing: -.5px; }
+  h1 .num { font-family: 'Bagel Fat One', sans-serif; color: var(--vermelho); font-weight: 400; font-size: 46px; }
+  .sub { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--suave); }
+  .estrela { position: absolute; color: var(--rosa); font-size: 22px; }
+  .e1 { left: 8%; top: 22px; color: var(--vermelho); } .e2 { right: 10%; top: 40px; font-size: 16px; }
+  .e3 { left: 18%; top: 96px; font-size: 13px; } .e4 { right: 2%; top: 150px; color: var(--vermelho); font-size: 18px; }
+
+  .aviso {
+    margin: 22px 0 8px; padding: 14px 16px; border-radius: 14px; background: #fff;
+    border: 1.5px dashed var(--rosa-claro); font-size: 13.5px; line-height: 1.5; text-align: center;
+  }
+  .contador { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; color: var(--suave); margin: 14px 0 6px; text-transform: uppercase; }
+  .barra { height: 6px; background: var(--rosa-claro); border-radius: 99px; overflow: hidden; margin: 0 40px 6px; }
+  .barra span { display: block; height: 100%; width: 0; background: var(--vermelho); transition: width .5s; }
+
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--vinho); margin: 26px 4px 10px; }
+  .item {
+    display: flex; gap: 14px; align-items: flex-start; background: var(--cartao); border-radius: 18px;
+    padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 0 rgba(61,13,18,.06), 0 6px 18px -10px rgba(61,13,18,.25);
+    transition: opacity .3s, transform .2s;
+  }
+  .icone {
+    flex: none; width: 84px; height: 84px; border-radius: 14px; overflow: hidden; background-color: #fff; display: grid; place-items: center;
+    font-size: 30px; background: #fde9eb;
+  }
+  .icone img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+  .info { flex: 1; min-width: 0; }
+  .nome { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+  .detalhe { font-size: 12px; color: var(--suave); margin-top: 3px; line-height: 1.35; }
+  .preco { font-size: 13px; font-weight: 700; color: var(--vermelho); margin-top: 5px; }
+  .acoes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    font: 600 12px Montserrat, sans-serif; border-radius: 99px; padding: 8px 13px; cursor: pointer;
+    text-decoration: none; border: 1.5px solid var(--vermelho); display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-loja { background: var(--vermelho); color: #fff; }
+  .btn-comprei { background: transparent; color: var(--vermelho); }
+  .btn:active { transform: scale(.97); }
+  .btn[disabled] { opacity: .5; cursor: wait; }
+
+  .item.comprado { opacity: .55; }
+  .item.comprado .nome { text-decoration: line-through; text-decoration-color: var(--vermelho); text-decoration-thickness: 2px; }
+  .item.comprado .icone { background: #ece6dc; filter: grayscale(1); opacity: .7; }
+  .item.comprado .btn-loja, .item.comprado .preco { display: none; }
+  .selo { display: none; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #fff; background: var(--vermelho); padding: 4px 9px; border-radius: 99px; text-transform: uppercase; }
+  .item.comprado .selo { display: inline-block; }
+  .item.comprado .btn-comprei { display: none; }
+  .desfazer { display: none; background: none; border: 0; font: 500 12px Montserrat, sans-serif; color: var(--suave); text-decoration: underline; cursor: pointer; }
+  .item.comprado.meu .desfazer { display: inline-block; }
+
+  footer { text-align: center; margin-top: 30px; font-size: 12px; color: var(--suave); line-height: 1.6; }
+  .erro { display: none; margin-top: 12px; text-align: center; font-size: 12px; color: var(--vinho); }
+  .teste { display: none; background: #fff3cd; color: #7a5b00; font-size: 12px; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 10px; }
+
+  .modal-fundo { position: fixed; inset: 0; background: rgba(61,13,18,.45); display: none; align-items: flex-end; justify-content: center; z-index: 10; }
+  .modal-fundo.aberto { display: flex; }
+  .modal { background: var(--cartao); width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; padding: 24px 22px calc(24px + env(safe-area-inset-bottom)); text-align: center; animation: sobe .25s ease-out; }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px; }
+  .modal p { font-size: 13.5px; color: var(--suave); line-height: 1.5; margin-bottom: 18px; }
+  .modal .btn { justify-content: center; width: 100%; padding: 13px; font-size: 14px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="teste" id="teste">Modo teste: os riscados ficam só neste aparelho até você colar a API_URL.</div>
+
+  <header>
+    <span class="estrela e1">★</span><span class="estrela e2">★</span><span class="estrela e3">★</span><span class="estrela e4">★</span>
+    <div class="fio"></div>
+    <svg class="disco" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <clipPath id="b"><circle cx="50" cy="50" r="46"/></clipPath>
+        <radialGradient id="s" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="#55555f"/>
+      <g clip-path="url(#b)" id="ladrilhos"></g>
+      <circle cx="50" cy="50" r="46" fill="url(#s)"/>
+      <path d="M28 36 l3 -7 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3z" fill="#fff"/>
+    </svg>
+    <h1>Lista de presentes<br><span class="num">31</span></h1>
+    <p class="sub">Lethicia · 13 de dezembro</p>
+  </header>
+
+  <div class="aviso">
+    Comprou algum? Toque em <strong>“Já comprei”</strong> que ele fica riscado pra todo mundo, assim ninguém repete 🤍
+  </div>
+
+  <p class="contador" id="contador">carregando…</p>
+  <div class="barra"><span id="barra"></span></div>
+
+  <div id="lista"></div>
+  <p class="erro" id="erro">Não consegui atualizar a lista agora. Tente de novo em instantes.</p>
+
+  <footer>obrigada pelo carinho ❤️</footer>
+</main>
+
+<div class="modal-fundo" id="modal">
+  <div class="modal">
+    <h3 id="modal-titulo">Marcar como comprado?</h3>
+    <p id="modal-texto">O item vai aparecer riscado pra todo mundo.</p>
+    <button class="btn btn-loja" id="modal-sim">Sim, já comprei</button>
+    <button class="btn btn-comprei" id="modal-nao">Voltar</button>
+  </div>
+</div>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+// Cole aqui a URL do App da Web do Google Apps Script (termina em /exec).
+// Vazio = modo teste (riscados ficam só no aparelho).
+const API_URL = 'https://script.google.com/macros/s/AKfycbzrlbmC1G5bQlT6G20mrv51Ry_W2nnq5XZ7bhPOQr0Qf4ZttAHdIzgrqIkZr7MAxFVe/exec';
+
+const SECOES = [
+  { titulo: 'Maquiagem', itens: [
+    { id: 'gloss', foto: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0465dae5097c421594fca87603db3cc9~tplv-aphluv4xwc-resize-webp:630:630.webp?dr=15582&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my2&from=2001012042', icone: '💋', nome: 'BT Gloss Glaze – Bruna Tavares', detalhe: 'Gloss com efeito espelhado', preco: '~R$ 40',
+      link: 'https://www.tiktok.com/view/product/1737866871393780952' },
+    { id: 'delineador', foto: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/88fa21453aea46d9826e70371834c019~tplv-aphluv4xwc-resize-webp:630:630.webp?dr=15582&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my2&from=2001012042', icone: '🐱', nome: 'Caneta delineadora 2 em 1', detalhe: 'Com carimbo de gatinho', preco: '~R$ 37',
+      link: 'https://www.tiktok.com/view/product/1735171778374894642' },
+    { id: 'blush', foto: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0d3d7ae5e56e4a70a4baea85c0fd413d~tplv-aphluv4xwc-resize-png:630:630.png?dr=15580&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my2&from=2001012042', icone: '🌸', nome: 'Blush Duo Chilly Paint – Océane Edition', detalhe: 'Blush 2 em 1', preco: '~R$ 50',
+      link: 'https://shop.tiktok.com/br/pdp/1734592671960172118' },
+    { id: 'pincel', foto: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ac45e2f1bc014ff2b036cbeff2ea7b0e~tplv-aphluv4xwc-resize-png:630:630.png?dr=15580&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my2&from=2001012042', icone: '🖌️', nome: 'Pincel triangular para base 105', detalhe: 'Mari Maria', preco: '~R$ 29',
+      link: 'https://shop.tiktok.com/br/pdp/1736513484506957417' },
+  ]},
+  { titulo: 'Acessórios', itens: [
+    { id: 'bolsa', foto: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/832a18ba46cd4ca9b8e9876c4fdb3ee7~tplv-aphluv4xwc-resize-webp:630:630.webp?dr=15582&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my2&from=2001012042', icone: '👜', nome: 'Bolsa shoulder com lenço', detalhe: 'Couro PU, estilo old money', preco: 'a partir de R$ 65',
+      link: 'https://www.tiktok.com/view/product/1735708500162479987' },
+  ]},
+  { titulo: 'Fotos', itens: [
+    { id: 'instax', foto: 'instax.jpg', icone: '📸', nome: 'Filme Instax Mini Macaron', detalhe: 'Bordas em tons pastel', preco: '',
+      link: 'https://www.amazon.com.br/dp/B073VM7PD5' },
+  ]},
+  { titulo: 'Casa e escritório', itens: [
+    { id: 'receitas', foto: 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9b57304077a3444798bdafd38be13142~tplv-aphluv4xwc-resize-webp:630:630.webp?dr=15582&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my2&from=2001012042', icone: '📖', nome: 'Livro de receitas personalizado', detalhe: 'Capa dura, com o nome “Lethicia”', preco: 'a partir de R$ 31',
+      link: 'https://www.tiktok.com/view/product/1732956760505419171' },
+    { id: 'mousepad', foto: 'mousepad.webp', icone: '🖱️', nome: 'Mousepad grande Eddias 70×30 cm', detalhe: 'Couro ecológico, cor rosa claro', preco: 'R$ 39,90',
+      link: 'https://www.amazon.com.br/dp/B0BDP6FGNZ' },
+  ]},
+];
+
+// ===== estado =====
+let comprados = {};
+const MEUS = 'lista31-meus';          // itens que ESTE aparelho marcou (pra poder desfazer)
+const LOCAL = 'lista31-teste';        // usado só no modo teste
+const meus = () => JSON.parse(localStorage.getItem(MEUS) || '{}');
+const todos = SECOES.flatMap(s => s.itens);
+
+function desenhar() {
+  const m = meus();
+  document.getElementById('lista').innerHTML = SECOES.map(s => `
+    <h2>${s.titulo}</h2>
+    ${s.itens.map(i => `
+      <div class="item ${comprados[i.id] ? 'comprado' : ''} ${m[i.id] ? 'meu' : ''}" data-id="${i.id}">
+        <div class="icone">${i.foto ? `<img src="${i.foto}" alt="" loading="lazy" onerror="this.replaceWith('${i.icone}')">` : i.icone}</div>
+        <div class="info">
+          <div class="nome">${i.nome}</div>
+          <div class="detalhe">${i.detalhe}</div>
+          ${i.preco ? `<div class="preco">${i.preco}</div>` : ''}
+          <div class="acoes">
+            <a class="btn btn-loja" href="${i.link}" target="_blank" rel="noopener">Ver na loja ↗</a>
+            <button class="btn btn-comprei" onclick="pedir('${i.id}', true)">Já comprei</button>
+            <span class="selo">já foi ✓</span>
+            <button class="desfazer" onclick="pedir('${i.id}', false)">desfazer</button>
+          </div>
+        </div>
+      </div>`).join('')}
+  `).join('');
+  const n = todos.filter(i => comprados[i.id]).length;
+  document.getElementById('contador').textContent =
+    n === 0 ? `${todos.length} presentes na lista` : `${n} de ${todos.length} já foram`;
+  document.getElementById('barra').style.width = (100 * n / todos.length) + '%';
+}
+
+async function carregar() {
+  if (!API_URL) {
+    document.getElementById('teste').style.display = 'block';
+    comprados = JSON.parse(localStorage.getItem(LOCAL) || '{}');
+    return desenhar();
+  }
+  try {
+    const r = await fetch(API_URL, { cache: 'no-store' });
+    const d = await r.json();
+    if (d.ok) comprados = d.comprados || {};
+    document.getElementById('erro').style.display = 'none';
+  } catch (e) {
+    document.getElementById('erro').style.display = 'block';
+  }
+  desenhar();
+}
+
+async function salvar(id, valor) {
+  if (!API_URL) {
+    comprados[id] = valor;
+    localStorage.setItem(LOCAL, JSON.stringify(comprados));
+    return true;
+  }
+  try {
+    // text/plain evita a checagem de CORS que o Apps Script não responde
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ id, comprado: valor }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.erro);
+    comprados = d.comprados;
+    return true;
+  } catch (e) {
+    document.getElementById('erro').style.display = 'block';
+    return false;
+  }
+}
+
+let pendente = null;
+function pedir(id, valor) {
+  const item = todos.find(i => i.id === id);
+  pendente = { id, valor };
+  document.getElementById('modal-titulo').textContent = valor ? 'Marcar como comprado?' : 'Desfazer?';
+  document.getElementById('modal-texto').textContent = valor
+    ? `“${item.nome}” vai aparecer riscado pra todo mundo.`
+    : `“${item.nome}” volta a aparecer como disponível.`;
+  document.getElementById('modal-sim').textContent = valor ? 'Sim, já comprei' : 'Sim, desfazer';
+  document.getElementById('modal').classList.add('aberto');
+}
+function fechar() { document.getElementById('modal').classList.remove('aberto'); pendente = null; }
+
+document.getElementById('modal-nao').onclick = fechar;
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') fechar(); };
+document.getElementById('modal-sim').onclick = async () => {
+  if (!pendente) return;
+  const { id, valor } = pendente;
+  const b = document.getElementById('modal-sim'); b.disabled = true; b.textContent = 'salvando…';
+  const ok = await salvar(id, valor);
+  b.disabled = false;
+  if (ok) {
+    const m = meus();
+    if (valor) m[id] = true; else delete m[id];
+    localStorage.setItem(MEUS, JSON.stringify(m));
+  }
+  fechar(); desenhar();
+};
+
+// ladrilhos do globo
+(function () {
+  const g = document.getElementById('ladrilhos'); let h = '';
+  for (let y = 2, r = 0; y < 98; y += 9, r++)
+    for (let x = 2 + (r % 2) * 4.5; x < 98; x += 9) {
+      const t = Math.random(), c = t < .08 ? '#f2c2c6' : t < .14 ? '#fff' : `rgb(${150 + Math.random() * 80 | 0},${150 + Math.random() * 80 | 0},${165 + Math.random() * 70 | 0})`;
+      h += `<rect x="${x}" y="${y}" width="7.5" height="7.5" fill="${c}"/>`;
+    }
+  g.innerHTML = h;
+})();
+
+carregar();
+// atualiza quando a pessoa volta pra aba (ex.: depois de ir na loja)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) carregar(); });
+</script>
+</body>
+</html>
