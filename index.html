@@ -190,7 +190,8 @@ const SECOES = [
 // ===== estado =====
 let comprados = {};
 const MEUS = 'lista31-meus';          // itens que ESTE aparelho marcou (pra poder desfazer)
-const LOCAL = 'lista31-teste';        // usado só no modo teste
+const LOCAL = 'lista31-teste';
+const CACHE = 'lista31-ultimo';      // última lista de riscados vista, pra mostrar na hora        // usado só no modo teste
 const meus = () => JSON.parse(localStorage.getItem(MEUS) || '{}');
 const todos = SECOES.flatMap(s => s.itens);
 
@@ -229,7 +230,10 @@ async function carregar() {
   try {
     const r = await fetch(API_URL, { cache: 'no-store' });
     const d = await r.json();
-    if (d.ok) comprados = d.comprados || {};
+    if (d.ok) {
+      comprados = d.comprados || {};
+      localStorage.setItem(CACHE, JSON.stringify(comprados));
+    }
     document.getElementById('erro').style.display = 'none';
   } catch (e) {
     document.getElementById('erro').style.display = 'block';
@@ -249,6 +253,7 @@ async function salvar(id, valor) {
     const d = await r.json();
     if (!d.ok) throw new Error(d.erro);
     comprados = d.comprados;
+    localStorage.setItem(CACHE, JSON.stringify(comprados));
     return true;
   } catch (e) {
     document.getElementById('erro').style.display = 'block';
@@ -296,6 +301,9 @@ document.getElementById('modal-sim').onclick = async () => {
   g.innerHTML = h;
 })();
 
+// mostra os itens na hora (com os riscados da última visita) e só depois confere a planilha
+if (API_URL) comprados = JSON.parse(localStorage.getItem(CACHE) || '{}');
+desenhar();
 carregar();
 // atualiza quando a pessoa volta pra aba (ex.: depois de ir na loja)
 document.addEventListener('visibilitychange', () => { if (!document.hidden) carregar(); });
